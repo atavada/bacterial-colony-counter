@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Penghitung Koloni Bakteri Otomatis</title>
+		<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+	</head>
+	<body>
+		<div class="container">
+			<header>
+				<h1>Penghitung Koloni Bakteri Otomatis</h1>
+				<p class="subtitle">Sistem Penghitung Koloni Bakteri pada Petri Dish</p>
+			</header>
+
+			<nav>
+				<a href="{{ url_for('index') }}" class="active">Upload</a>
+				<a href="{{ url_for('about') }}">Tentang</a>
+			</nav>
+
+			<main>
+				{% with messages = get_flashed_messages(with_categories=true) %} {% if messages %} {% for category, message in
+				messages %}
+				<div class="alert alert-{{ category }}">{{ message }}</div>
+				{% endfor %} {% endif %} {% endwith %}
+
+				<div class="upload-section">
+					<div class="upload-card">
+						<h2>Upload Gambar Petri Dish</h2>
+						<p>Pilih gambar petri dish (Format: PNG, JPG, JPEG | Maksimal: 16MB)</p>
+
+						<form action="{{ url_for('upload_file') }}" method="post" enctype="multipart/form-data" id="uploadForm">
+							<div class="upload-area" id="uploadArea">
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									width="64"
+									height="64"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+									<polyline points="17 8 12 3 7 8"></polyline>
+									<line x1="12" y1="3" x2="12" y2="15"></line>
+								</svg>
+								<p><strong>Klik untuk memilih file</strong> atau drag & drop</p>
+								<p class="file-info">PNG, JPG, JPEG (Maks. 16MB)</p>
+								<input type="file" name="file" id="fileInput" accept=".png,.jpg,.jpeg" required />
+							</div>
+
+							<div id="preview" class="preview-container"></div>
+
+							<button type="submit" class="btn-submit" id="submitBtn" disabled>Analisis Gambar</button>
+						</form>
+					</div>
+
+					<div class="info-card">
+						<h3>Cara Penggunaan:</h3>
+						<ol>
+							<li>Klik area upload atau drag & drop gambar petri dish</li>
+							<li>Preview gambar akan muncul</li>
+							<li>Klik tombol "Analisis Gambar"</li>
+							<li>Tunggu proses deteksi selesai</li>
+							<li>Lihat hasil deteksi koloni bakteri</li>
+						</ol>
+
+						<h3>Algoritma yang Digunakan:</h3>
+						<ul>
+							<li>Pre-processing: Grayscale & Gaussian Blur</li>
+							<li>Segmentation: Otsu's Thresholding</li>
+							<li>ROI Masking: Hough Circle Transform</li>
+							<li>Morphological Operations: Opening & Closing</li>
+							<li>Feature Extraction: findContours</li>
+							<li>Filtering: Area & Circularity Filter</li>
+						</ul>
+					</div>
+				</div>
+			</main>
+
+			<footer>
+				<p>&copy; 2025 Penghitung Koloni Bakteri Otomatis - Ardha Ardhana Putra Agustavada</p>
+			</footer>
+		</div>
+
+		<script>
+			const uploadArea = document.getElementById("uploadArea");
+			const fileInput = document.getElementById("fileInput");
+			const preview = document.getElementById("preview");
+			const submitBtn = document.getElementById("submitBtn");
+
+			// Click to upload
+			uploadArea.addEventListener("click", () => {
+				fileInput.click();
+			});
+
+			// Drag & Drop
+			uploadArea.addEventListener("dragover", (e) => {
+				e.preventDefault();
+				uploadArea.classList.add("dragover");
+			});
+
+			uploadArea.addEventListener("dragleave", () => {
+				uploadArea.classList.remove("dragover");
+			});
+
+			uploadArea.addEventListener("drop", (e) => {
+				e.preventDefault();
+				uploadArea.classList.remove("dragover");
+
+				const files = e.dataTransfer.files;
+				if (files.length > 0) {
+					fileInput.files = files;
+					handleFileSelect();
+				}
+			});
+
+			// File selection
+			fileInput.addEventListener("change", handleFileSelect);
+
+			function handleFileSelect() {
+				const file = fileInput.files[0];
+
+				if (file) {
+					// Validate file type
+					const validTypes = ["image/png", "image/jpeg", "image/jpg"];
+					if (!validTypes.includes(file.type)) {
+						alert("Format file tidak valid. Gunakan PNG, JPG, atau JPEG");
+						fileInput.value = "";
+						return;
+					}
+
+					// Validate file size (16MB)
+					if (file.size > 16 * 1024 * 1024) {
+						alert("Ukuran file terlalu besar. Maksimal 16MB");
+						fileInput.value = "";
+						return;
+					}
+
+					// Show preview
+					const reader = new FileReader();
+					reader.onload = (e) => {
+						preview.innerHTML = `
+                        <img src="${e.target.result}" alt="Preview">
+                        <p class="filename">${file.name} (${formatFileSize(file.size)})</p>
+                    `;
+						submitBtn.disabled = false;
+					};
+					reader.readAsDataURL(file);
+				}
+			}
+
+			function formatFileSize(bytes) {
+				if (bytes < 1024) return bytes + " B";
+				else if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(2) + " KB";
+				else return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+			}
+
+			// Form submission
+			document.getElementById("uploadForm").addEventListener("submit", function (e) {
+				submitBtn.disabled = true;
+				submitBtn.textContent = "Memproses...";
+			});
+		</script>
+	</body>
+</html>

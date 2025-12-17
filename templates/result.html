@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Hasil Deteksi - Penghitung Koloni Bakteri</title>
+		<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+	</head>
+	<body>
+		<div class="container">
+			<header>
+				<h1>Penghitung Koloni Bakteri Otomatis</h1>
+				<p class="subtitle">Hasil Deteksi Koloni Bakteri</p>
+			</header>
+
+			<nav>
+				<a href="{{ url_for('index') }}">Upload</a>
+				<a href="{{ url_for('about') }}">Tentang</a>
+			</nav>
+
+			<main>
+				<div class="result-section">
+					<div class="result-header">
+						<h2>Hasil Deteksi Berhasil</h2>
+						<div class="result-badge">
+							<span class="badge-count">{{ total_bacteria }}</span>
+							<span class="badge-label">Koloni Terdeteksi</span>
+						</div>
+					</div>
+
+					<div class="result-stats">
+						<div class="stat-card">
+							<div class="stat-value">{{ stats.total_contours }}</div>
+							<div class="stat-label">Total Kontur Awal</div>
+						</div>
+						<div class="stat-card highlight">
+							<div class="stat-value">{{ stats.valid_contours }}</div>
+							<div class="stat-label">Kontur Valid (Koloni)</div>
+						</div>
+						<div class="stat-card">
+							<div class="stat-value">{{ stats.filtered_out }}</div>
+							<div class="stat-label">Kontur Terfilter</div>
+						</div>
+					</div>
+
+					<div class="result-image">
+						<h3>Visualisasi Hasil Deteksi</h3>
+						<img src="{{ url_for('static', filename='results/' + result_image) }}" alt="Hasil Deteksi" />
+						<p class="image-caption">
+							Gambar menunjukkan proses deteksi dari citra asli hingga hasil akhir dengan {{ total_bacteria }} koloni
+							bakteri yang terdeteksi
+						</p>
+					</div>
+
+					<div class="result-actions">
+						<a href="{{ url_for('index') }}" class="btn btn-primary">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								width="20"
+								height="20"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+								<polyline points="17 8 12 3 7 8"></polyline>
+								<line x1="12" y1="3" x2="12" y2="15"></line>
+							</svg>
+							Analisis Gambar Lain
+						</a>
+						<a href="{{ url_for('static', filename='results/' + result_image) }}" download class="btn btn-secondary">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								width="20"
+								height="20"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+								<polyline points="7 10 12 15 17 10"></polyline>
+								<line x1="12" y1="15" x2="12" y2="3"></line>
+							</svg>
+							Download Hasil
+						</a>
+					</div>
+
+					<div class="result-info">
+						<h3>Informasi Proses Deteksi:</h3>
+						<ul>
+							<li><strong>Pre-processing:</strong> Konversi grayscale dan Gaussian blur untuk mengurangi noise</li>
+							<li><strong>ROI Detection:</strong> Deteksi area petri dish menggunakan Hough Circle Transform</li>
+							<li><strong>Segmentation:</strong> Otsu's thresholding untuk memisahkan koloni dari background</li>
+							<li>
+								<strong>Morphological Operations:</strong> Opening untuk memisahkan koloni yang menempel, Closing untuk
+								menutup lubang kecil
+							</li>
+							<li><strong>Feature Extraction:</strong> Deteksi kontur menggunakan findContours</li>
+							<li>
+								<strong>Filtering:</strong> Filter berdasarkan area (50-10000 px) dan circularity (&gt;0.4) untuk
+								menghilangkan noise
+							</li>
+						</ul>
+					</div>
+				</div>
+			</main>
+
+			<footer>
+				<p>&copy; 2025 Penghitung Koloni Bakteri Otomatis - Ardha Ardhana Putra Agustavada</p>
+			</footer>
+		</div>
+	</body>
+</html>

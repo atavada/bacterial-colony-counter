@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Tentang - Penghitung Koloni Bakteri</title>
+		<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+	</head>
+	<body>
+		<div class="container">
+			<header>
+				<h1>Penghitung Koloni Bakteri Otomatis</h1>
+				<p class="subtitle">Tentang Aplikasi</p>
+			</header>
+
+			<nav>
+				<a href="{{ url_for('index') }}">Upload</a>
+				<a href="{{ url_for('about') }}" class="active">Tentang</a>
+			</nav>
+
+			<main>
+				<div class="about-section">
+					<div class="about-card">
+						<h2>Tentang Proyek</h2>
+						<p>
+							Penghitung Koloni Bakteri Otomatis adalah aplikasi yang dirancang untuk menghitung jumlah koloni bakteri
+							pada petri dish secara otomatis dengan menggunakan teknologi Digital Image Processing.
+						</p>
+					</div>
+
+					<div class="about-card">
+						<h2>Teknologi yang Digunakan</h2>
+						<div class="tech-grid">
+							<div class="tech-item">
+								<h4>Backend</h4>
+								<ul>
+									<li>Python 3.12</li>
+									<li>Flask Framework</li>
+									<li>OpenCV</li>
+									<li>NumPy</li>
+									<li>Matplotlib</li>
+								</ul>
+							</div>
+							<div class="tech-item">
+								<h4>Frontend</h4>
+								<ul>
+									<li>HTML5</li>
+									<li>CSS3</li>
+									<li>JavaScript</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+
+					<div class="about-card">
+						<h2>Alur Algoritma</h2>
+						<ol class="algorithm-steps">
+							<li>
+								<strong>Input Image</strong>
+								<p>Membaca citra digital petri dish dari user</p>
+							</li>
+							<li>
+								<strong>Pre-processing</strong>
+								<p>Konversi ke grayscale dan aplikasi Gaussian Blur untuk mengurangi noise</p>
+							</li>
+							<li>
+								<strong>ROI Detection</strong>
+								<p>Deteksi area petri dish menggunakan Hough Circle Transform dan masking</p>
+							</li>
+							<li>
+								<strong>Segmentation</strong>
+								<p>Otsu's Binarization untuk memisahkan koloni bakteri dari background</p>
+							</li>
+							<li>
+								<strong>Morphological Operations</strong>
+								<p>
+									Opening (Erosi + Dilasi) untuk memisahkan koloni yang menempel dan Closing untuk menutup lubang kecil
+								</p>
+							</li>
+							<li>
+								<strong>Feature Extraction</strong>
+								<p>Deteksi kontur menggunakan findContours</p>
+							</li>
+							<li>
+								<strong>Filtering</strong>
+								<p>Filter berdasarkan area (50-10000 px²) dan circularity (&gt;0.4)</p>
+							</li>
+							<li>
+								<strong>Counting & Visualization</strong>
+								<p>Hitung jumlah koloni valid dan visualisasi hasil dengan kontur lingkaran</p>
+							</li>
+						</ol>
+					</div>
+
+					<div class="about-card">
+						<h2>Fitur Utama</h2>
+						<ul class="feature-list">
+							<li>Upload gambar petri dish (PNG, JPG, JPEG)</li>
+							<li>Deteksi otomatis area petri dish (ROI)</li>
+							<li>Filtering multi-parameter (area & circularity)</li>
+							<li>Visualisasi 4-panel proses deteksi</li>
+							<li>Statistik hasil deteksi lengkap</li>
+							<li>Download hasil analisis</li>
+							<li>Interface responsif dan user-friendly</li>
+						</ul>
+					</div>
+
+					<div class="about-card">
+						<h2>Parameter Deteksi</h2>
+						<table class="param-table">
+							<tr>
+								<th>Parameter</th>
+								<th>Nilai</th>
+								<th>Keterangan</th>
+							</tr>
+							<tr>
+								<td>MIN_AREA</td>
+								<td>50 px²</td>
+								<td>Luas minimum untuk menghilangkan noise kecil</td>
+							</tr>
+							<tr>
+								<td>MAX_AREA</td>
+								<td>10000 px²</td>
+								<td>Luas maksimum untuk menghilangkan objek terlalu besar</td>
+							</tr>
+							<tr>
+								<td>MIN_CIRCULARITY</td>
+								<td>0.4</td>
+								<td>Threshold kebulatan (0-1, 1=lingkaran sempurna)</td>
+							</tr>
+							<tr>
+								<td>Gaussian Kernel</td>
+								<td>5x5</td>
+								<td>Ukuran kernel untuk blur</td>
+							</tr>
+							<tr>
+								<td>Morphology Kernel</td>
+								<td>3x3</td>
+								<td>Ukuran kernel untuk operasi morfologi</td>
+							</tr>
+						</table>
+					</div>
+
+					<div class="about-card">
+						<h2>Kontak & Informasi</h2>
+						<p>Proyek ini dibuat untuk keperluan tugas akhir mata kuliah Pengolahan Citra.</p>
+						<p><strong>Tahun:</strong> 2025</p>
+						<p><strong>Framework:</strong> Flask + OpenCV</p>
+					</div>
+				</div>
+			</main>
+
+			<footer>
+				<p>&copy; 2025 Penghitung Koloni Bakteri Otomatis - Ardha Ardhana Putra Agustavada</p>
+			</footer>
+		</div>
+	</body>
+</html>
